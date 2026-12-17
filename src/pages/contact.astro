@@ -16,6 +16,10 @@ const handle = instagramLabel(site.instagramHandle);
       <h1>{page.heading}</h1>
     </header>
 
+    <div class="contact-intro">
+      {page.intro.map((paragraph) => <p class="lede">{paragraph}</p>)}
+    </div>
+
     <div class="contact-layout">
       <div class="contact-aside">
         <figure class="meet-photo">
@@ -30,7 +34,6 @@ const handle = instagramLabel(site.instagramHandle);
           />
         </figure>
         <div class="contact-message">
-          {page.intro.map((paragraph) => <p class="lede">{paragraph}</p>)}
           <h2 class="contact-prompts-heading">{page.promptsHeading}</h2>
           <p class="prompts-label">{page.promptsLead}</p>
           <ul class="prompts">
