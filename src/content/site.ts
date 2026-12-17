@@ -28,7 +28,12 @@ export const site = {
   instagramHandle: "_somewhere_with_sarah",
 
   /**
-   * Unused. The contact form sends through FormSubmit to `email`.
+   * Public Web3Forms access key. The contact form posts enquiries to `email`.
+   */
+  web3formsAccessKey: "44d966bb-0808-4bf3-8b57-abef89707464",
+
+  /**
+   * Unused. The contact form sends through Web3Forms to `email`.
    */
   googleFormEmbedUrl: "",
 
@@ -124,13 +129,14 @@ export const pages = {
     budgetLabel: "Approximate total budget",
     messageLabel: "Tell me a little about the trip you’re envisioning.",
     sendLabel: "Send",
-    emailSubject: "A trip with Somewhere With Sarah Travel",
+    emailSubject: "New Travel Inquiry — Somewhere With Sarah",
+    formFromName: "Somewhere With Sarah Website",
     instagramLabel: "Instagram",
     thanksHeading: "Your next adventure is one step closer!",
     thanksBody:
       "Thank you for getting in touch! I’m looking forward to hearing more about your travel plans! I’ll personally review your enquiry and be in touch soon to discuss how we can make your next getaway something truly special.",
     anotherLabel: "Write another note",
-    errorNote: "That note did not send. Please try again.",
+    errorNote: "That note did not send. Please try again, or email info@swstravel.ca.",
   },
 } as const;
 
