@@ -203,6 +203,7 @@ body.tone-ink .site-header,
   color: var(--cream);
   overflow: hidden;
   isolation: isolate;
+  border-bottom: 3px solid #c8bfb0;
 }
 
 .hero-media,
