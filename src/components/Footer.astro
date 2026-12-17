@@ -1,0 +1,26 @@
+---
+import { site, nav, instagramUrl, instagramLabel } from "../content/site";
+import Wordmark from "./Wordmark.astro";
+
+const year = new Date().getFullYear();
+const instagram = instagramUrl(site.instagramHandle);
+const handle = instagramLabel(site.instagramHandle);
+---
+
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div>
+      <Wordmark />
+    </div>
+    <div class="footer-links">
+      <a href={`mailto:${site.email}`}>{site.email}</a>
+      {instagram && handle && <a href={instagram}>{handle}</a>}
+    </div>
+    <nav class="footer-links" aria-label="Footer">
+      {nav.map((item) => <a href={item.href}>{item.label}</a>)}
+    </nav>
+  </div>
+  <p class="footer-meta">
+    © {year} {site.name}. Travel planning by {site.founder}.
+  </p>
+</footer>

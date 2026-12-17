@@ -1,0 +1,19 @@
+---
+import Base from "../layouts/Base.astro";
+import { site } from "../content/site";
+---
+
+<Base
+  title={`Page not found | ${site.name}`}
+  description="That page is not on Somewhere With Sarah Travel. Return home, or write to Sarah about a trip."
+  path="/404"
+>
+  <section class="not-found">
+    <div>
+      <p class="eyebrow">404</p>
+      <h1>This page has wandered off.</h1>
+      <p class="lede">The rest of the site is still here.</p>
+      <a class="btn btn-ink" href="/">Back home</a>
+    </div>
+  </section>
+</Base>

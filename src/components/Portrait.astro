@@ -1,0 +1,26 @@
+---
+interface Props {
+  webp: string;
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  loading?: "eager" | "lazy";
+  fetchpriority?: "high" | "low" | "auto";
+}
+
+const { webp, src, alt, width, height, loading = "lazy", fetchpriority = "auto" } = Astro.props;
+---
+
+<picture>
+  <source srcset={webp} type="image/webp" />
+  <img
+    src={src}
+    alt={alt}
+    width={width}
+    height={height}
+    loading={loading}
+    decoding="async"
+    fetchpriority={fetchpriority}
+  />
+</picture>

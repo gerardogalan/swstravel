@@ -1,0 +1,182 @@
+---
+import Base from "../layouts/Base.astro";
+import Photo from "../components/Photo.astro";
+import Portrait from "../components/Portrait.astro";
+import { pages, extras, experiences, whyPoints, houses, photos, portrait } from "../content/site";
+
+const page = pages.home;
+const marks = [...houses, ...houses.map((house) => ({ ...house, clone: true as const }))];
+---
+
+<Base title={page.title} description={page.description} path="/" tone="light">
+  <section class="hero">
+    <Photo
+      class="hero-media"
+      webp={photos.hero.webp}
+      jpg={photos.hero.jpg}
+      alt={photos.hero.alt}
+      width={photos.hero.width}
+      height={photos.hero.height}
+      sizes={photos.hero.sizes}
+      loading="eager"
+      fetchpriority="high"
+    />
+    <div class="hero-scrim" aria-hidden="true"></div>
+    <div class="hero-copy">
+      <h1>{page.heading}</h1>
+      <p class="lede">{page.heroLede}</p>
+      <a class="btn" href="/contact">{page.cta}</a>
+    </div>
+  </section>
+
+  <section class="section benefits reveal" aria-labelledby="benefits-heading">
+    <div class="aside-photo">
+      <div class="benefits-copy">
+        <h2 id="benefits-heading">{page.benefitsHeading}</h2>
+        <p class="benefits-sub">{page.benefitsSub}</p>
+        {page.benefitsBody.map((paragraph) => <p>{paragraph}</p>)}
+      </div>
+      <Photo
+        class="framed frame-land"
+        webp={photos.terrace.webp}
+        jpg={photos.terrace.jpg}
+        alt={photos.terrace.alt}
+        width={photos.terrace.width}
+        height={photos.terrace.height}
+        sizes={photos.terrace.sizes}
+      />
+    </div>
+    <p class="eyebrow extras-kicker">{page.extrasHeading}</p>
+    <div class="extras">
+      {
+        extras.map((item) => (
+          <article>
+            <h3>{item.title}</h3>
+            <p>{item.text}</p>
+          </article>
+        ))
+      }
+    </div>
+    <p class="benefits-close">{page.benefitsClose}</p>
+  </section>
+
+  <section class="band" aria-labelledby="experience-heading">
+    <div class="section experience reveal">
+      <p class="eyebrow">{page.experienceEyebrow}</p>
+      <div class="experience-intro">
+        <div>
+          <h2 id="experience-heading">{page.experienceHeading}</h2>
+          {page.experienceIntro.map((paragraph) => <p>{paragraph}</p>)}
+        </div>
+        <Photo
+          webp={photos.honeymoon.webp}
+          jpg={photos.honeymoon.jpg}
+          alt={photos.honeymoon.alt}
+          width={photos.honeymoon.width}
+          height={photos.honeymoon.height}
+          sizes="(min-width: 900px) 38vw, 100vw"
+        />
+      </div>
+      <div class="pillars">
+        {
+          experiences.map((item) => (
+            <article class="pillar">
+              <span class="pillar-index">{item.number}</span>
+              <div>
+                <h3>{item.title}</h3>
+                {item.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+              </div>
+            </article>
+          ))
+        }
+      </div>
+      <Photo
+        class="framed frame-land editorial-still"
+        webp={photos.lodge.webp}
+        jpg={photos.lodge.jpg}
+        alt={photos.lodge.alt}
+        width={photos.lodge.width}
+        height={photos.lodge.height}
+        sizes={photos.lodge.sizes}
+      />
+    </div>
+  </section>
+
+  <section class="section why reveal" aria-labelledby="why-heading">
+    <div class="aside-photo">
+      <div class="why-copy">
+        <p class="eyebrow">{page.whyEyebrow}</p>
+        <h2 id="why-heading">{page.whyHeading}</h2>
+        <p class="why-lead">{page.whyLead}</p>
+        {page.whyBody.map((paragraph) => <p>{paragraph}</p>)}
+      </div>
+      <Photo
+        class="framed frame-port"
+        webp={photos.coast.webp}
+        jpg={photos.coast.jpg}
+        alt={photos.coast.alt}
+        width={photos.coast.width}
+        height={photos.coast.height}
+        sizes={photos.coast.sizes}
+      />
+    </div>
+    <p class="why-list-heading">{page.whyListHeading}</p>
+    <ul class="why-list">
+      {whyPoints.map((point) => <li>{point}</li>)}
+    </ul>
+    <p class="benefits-close">{page.whyClose}</p>
+  </section>
+
+  <section class="band" aria-labelledby="meet-heading">
+    <div class="section meet reveal">
+      <header class="meet-title">
+        <p class="eyebrow">{page.meetEyebrow}</p>
+        <h2 id="meet-heading">{page.meetHeading}</h2>
+      </header>
+      <div class="meet-story">
+        <figure class="meet-photo">
+          <Portrait
+            webp={portrait.webp}
+            src={portrait.src}
+            alt={portrait.alt}
+            width={portrait.width}
+            height={portrait.height}
+          />
+        </figure>
+        <div class="meet-copy">
+          {page.meetBody.map((paragraph) => <p>{paragraph}</p>)}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="close reveal">
+    <h2>{page.closeHeading}</h2>
+    {page.closeBody.map((paragraph) => <p>{paragraph}</p>)}
+    <a class="btn btn-ink" href="/contact">{page.cta}</a>
+  </section>
+
+  <section class="hospitality reveal" aria-labelledby="hospitality-heading">
+    <div class="section hospitality-head">
+      <h2 id="hospitality-heading">{page.hospitalityHeading}</h2>
+    </div>
+    <div class="marquee">
+      <div class="marquee-track">
+        <ul>
+          {
+            houses.map((house) => (
+              <li class={`house house-${house.tone}`}>{house.name}</li>
+            ))
+          }
+        </ul>
+        <ul aria-hidden="true">
+          {
+            marks.slice(houses.length).map((house) => (
+              <li class={`house house-${house.tone}`}>{house.name}</li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+</Base>

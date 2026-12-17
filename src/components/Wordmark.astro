@@ -1,0 +1,18 @@
+---
+import mark from "../assets/sws.svg?raw";
+import { site } from "../content/site";
+
+interface Props {
+  href?: string;
+}
+
+const { href = "/" } = Astro.props;
+---
+
+<a class="wordmark" href={href} aria-label={`${site.name}, home`}>
+  <span class="mark" set:html={mark} />
+  <span class="wordmark-lockup">
+    <span class="wordmark-kicker">Somewhere With Sarah</span>
+    <span class="wordmark-name">Travel</span>
+  </span>
+</a>
