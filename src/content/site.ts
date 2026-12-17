@@ -106,20 +106,10 @@ export const pages = {
     eyebrow: "Contact",
     heading: "Let’s start planning something extraordinary.",
     intro: [
-      "Every unforgettable getaway starts with an idea. Perhaps you have a destination in mind, a special occasion to celebrate or simply a desire to escape somewhere wonderful.",
-      "Whatever you’re dreaming of, I’d love to hear about it. Tell me a little about what you have in mind, and together we’ll start bringing your next travel experience to life.",
-      "From the initial conversation to the smallest details along the way, you’ll receive personalized attention and thoughtful guidance every step of the way.",
+      "Every unforgettable getaway starts with an idea. Perhaps you have a destination in mind, a special occasion to celebrate or simply a desire to escape somewhere wonderful. Whatever you’re dreaming of, I’d love to hear about it. Together we’ll start bringing your next travel experience to life, with thoughtful guidance every step of the way.",
     ],
-    promptsHeading: "Tell me a little about your trip",
-    promptsLead: "I’d love to know:",
-    prompts: [
-      "Where you’re dreaming of going (if you have a destination in mind).",
-      "Who will be travelling.",
-      "Your approximate travel dates.",
-      "What kind of experience you’re looking for.",
-      "Anything else you’d love me to know.",
-    ],
-    promptsNote: "(No need to have everything figured out. A few details are a wonderful place to start.)",
+    asideNote:
+      "No need to have everything figured out — a few details are a wonderful place to start.",
     nameLabel: "Your name",
     emailLabel: "Best email address",
     phoneLabel: "Phone number",
