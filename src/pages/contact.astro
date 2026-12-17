@@ -16,90 +16,100 @@ const handle = instagramLabel(site.instagramHandle);
       <h1>{page.heading}</h1>
     </header>
 
-    <div class="contact-story">
-      <figure class="meet-photo">
-        <Portrait
-          webp={portrait.webp}
-          src={portrait.src}
-          alt={portrait.alt}
-          width={portrait.width}
-          height={portrait.height}
-        />
-      </figure>
-      <div class="contact-message">
-        {page.intro.map((paragraph) => <p class="lede">{paragraph}</p>)}
-        <h2 class="contact-prompts-heading">{page.promptsHeading}</h2>
-        <p class="prompts-label">{page.promptsLead}</p>
-        <ul class="prompts">
-          {page.prompts.map((item) => <li>{item}</li>)}
-        </ul>
-        <p class="prompts-note">{page.promptsNote}</p>
+    <div class="contact-layout">
+      <div class="contact-aside">
+        <figure class="meet-photo">
+          <Portrait
+            webp={portrait.webp}
+            src={portrait.src}
+            alt={portrait.alt}
+            width={portrait.width}
+            height={portrait.height}
+            loading="eager"
+            fetchpriority="high"
+          />
+        </figure>
+        <div class="contact-message">
+          {page.intro.map((paragraph) => <p class="lede">{paragraph}</p>)}
+          <h2 class="contact-prompts-heading">{page.promptsHeading}</h2>
+          <p class="prompts-label">{page.promptsLead}</p>
+          <ul class="prompts">
+            {page.prompts.map((item) => <li>{item}</li>)}
+          </ul>
+          <p class="prompts-note">{page.promptsNote}</p>
+        </div>
       </div>
-    </div>
 
-    <div class="contact-form-wrap">
-    <form class="inquiry" data-inquiry>
-      <div class="inquiry-row">
-        <label class="field">
-          <span>{page.nameLabel}</span>
-          <input name="name" type="text" autocomplete="name" required />
-        </label>
-        <label class="field">
-          <span>{page.emailLabel}</span>
-          <input name="email" type="email" autocomplete="email" required />
-        </label>
+      <div class="contact-form-col">
+        <div class="contact-form-wrap">
+          <form class="inquiry" data-inquiry>
+            <div class="inquiry-row">
+              <label class="field">
+                <span>{page.nameLabel}</span>
+                <input name="name" type="text" autocomplete="name" required />
+              </label>
+              <label class="field">
+                <span>{page.emailLabel}</span>
+                <input name="email" type="email" autocomplete="email" required />
+              </label>
+            </div>
+            <div class="inquiry-row">
+              <label class="field">
+                <span>{page.phoneLabel}</span>
+                <input name="phone" type="tel" autocomplete="tel" required />
+              </label>
+              <label class="field">
+                <span>{page.destinationLabel}</span>
+                <input name="destination" type="text" autocomplete="off" required />
+              </label>
+            </div>
+            <label class="field">
+              <span>{page.travellersLabel}</span>
+              <input name="travellers" type="text" autocomplete="off" required />
+            </label>
+            <div class="inquiry-row">
+              <label class="field">
+                <span>{page.datesLabel}</span>
+                <input name="dates" type="text" autocomplete="off" required />
+              </label>
+              <label class="field">
+                <span>{page.budgetLabel}</span>
+                <input name="budget" type="text" autocomplete="off" required />
+              </label>
+            </div>
+            <label class="field">
+              <span>{page.messageLabel}</span>
+              <textarea name="message" rows="3" required></textarea>
+            </label>
+            <p class="inquiry-honey" aria-hidden="true">
+              <label>
+                Leave this unchecked
+                <input name="botcheck" type="checkbox" value="1" tabindex="-1" autocomplete="off" />
+              </label>
+            </p>
+            <button class="btn btn-ink" type="submit">{page.sendLabel}</button>
+            <p class="form-status" data-inquiry-status hidden></p>
+          </form>
+
+          <div class="thanks" data-thanks hidden>
+            <span class="mark thanks-mark" set:html={mark} />
+            <p class="eyebrow" data-thanks-eyebrow hidden></p>
+            <h2>{page.thanksHeading}</h2>
+            <p>{page.thanksBody}</p>
+            <button class="thanks-again" type="button" data-thanks-again>{page.anotherLabel}</button>
+          </div>
+        </div>
+
+        {
+          instagram && handle && (
+            <p class="quiet">
+              <a class="text-link" href={instagram}>
+                {page.instagramLabel} {handle}
+              </a>
+            </p>
+          )
+        }
       </div>
-      <label class="field">
-        <span>{page.phoneLabel}</span>
-        <input name="phone" type="tel" autocomplete="tel" required />
-      </label>
-      <label class="field">
-        <span>{page.destinationLabel}</span>
-        <input name="destination" type="text" autocomplete="off" required />
-      </label>
-      <label class="field">
-        <span>{page.travellersLabel}</span>
-        <input name="travellers" type="text" autocomplete="off" required />
-      </label>
-      <label class="field">
-        <span>{page.datesLabel}</span>
-        <input name="dates" type="text" autocomplete="off" required />
-      </label>
-      <label class="field">
-        <span>{page.budgetLabel}</span>
-        <input name="budget" type="text" autocomplete="off" required />
-      </label>
-      <label class="field">
-        <span>{page.messageLabel}</span>
-        <textarea name="message" rows="6" required></textarea>
-      </label>
-      <p class="inquiry-honey" aria-hidden="true">
-        <label>
-          Leave this unchecked
-          <input name="botcheck" type="checkbox" value="1" tabindex="-1" autocomplete="off" />
-        </label>
-      </p>
-      <button class="btn btn-ink" type="submit">{page.sendLabel}</button>
-      <p class="form-status" data-inquiry-status hidden></p>
-    </form>
-
-    <div class="thanks" data-thanks hidden>
-      <span class="mark thanks-mark" set:html={mark} />
-      <p class="eyebrow" data-thanks-eyebrow hidden></p>
-      <h2>{page.thanksHeading}</h2>
-      <p>{page.thanksBody}</p>
-      <button class="thanks-again" type="button" data-thanks-again>{page.anotherLabel}</button>
-    </div>
-
-    {
-      instagram && handle && (
-        <p class="quiet">
-          <a class="text-link" href={instagram}>
-            {page.instagramLabel} {handle}
-          </a>
-        </p>
-      )
-    }
     </div>
   </section>
 </Base>
