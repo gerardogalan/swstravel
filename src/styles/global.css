@@ -1164,12 +1164,29 @@ article.card:hover img {
   line-height: 1.08;
 }
 
+.contact-intro {
+  width: min(44rem, 100%);
+  margin: 0.8rem auto 0;
+  text-align: center;
+}
+
+.contact-intro .lede {
+  margin: 0.5rem auto 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.contact-intro .lede:first-child {
+  margin-top: 0;
+}
+
 .contact-layout {
   display: grid;
   grid-template-columns: minmax(0, 0.44fr) minmax(0, 0.56fr);
   gap: clamp(1.25rem, 2.2vw, 2.35rem);
   align-items: start;
-  margin-top: clamp(0.9rem, 1.8vw, 1.3rem);
+  margin-top: clamp(1rem, 1.7vw, 1.25rem);
 }
 
 .contact-aside,
@@ -1184,18 +1201,6 @@ article.card:hover img {
 
 .contact-message {
   margin-top: 1.05rem;
-}
-
-.contact-message .lede,
-.contact-message .lede:first-child {
-  margin: 0.62rem 0 0;
-  color: var(--muted);
-  font-size: 0.95rem;
-  line-height: 1.5;
-}
-
-.contact-message .lede:first-child {
-  margin-top: 0;
 }
 
 .contact-form-wrap {
@@ -1224,7 +1229,7 @@ article.card:hover img {
 }
 
 .contact-prompts-heading {
-  margin: 1.15rem 0 0.4rem;
+  margin: 0 0 0.4rem;
   font-family: var(--sans);
   font-size: 0.72rem;
   font-weight: 500;
@@ -1578,9 +1583,17 @@ article.card:hover img {
     padding-top: calc(4.45rem + 0.55rem);
   }
 
+  .contact-intro {
+    margin-top: 0.7rem;
+  }
+
+  .contact-intro .lede {
+    margin-top: 0.45rem;
+  }
+
   .contact-layout {
     gap: 1.35rem;
-    margin-top: 1rem;
+    margin-top: 1.05rem;
   }
 
   .contact-aside .meet-photo {
