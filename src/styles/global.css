@@ -700,16 +700,14 @@ body.tone-ink main > .contact {
 }
 
 .frame-land img,
-.frame-port img,
-.editorial-still img {
+.frame-port img {
   display: block;
   width: 100%;
   height: auto;
   object-fit: cover;
 }
 
-.frame-land img,
-.editorial-still img {
+.frame-land img {
   aspect-ratio: 3 / 2;
 }
 
@@ -718,8 +716,8 @@ body.tone-ink main > .contact {
   object-position: center 42%;
 }
 
-.editorial-still {
-  margin-top: clamp(2.2rem, 4vw, 3.2rem);
+.experience-stories .frame-port img {
+  object-position: center 46%;
 }
 
 .benefits-sub,
@@ -801,6 +799,30 @@ body.tone-ink main > .contact {
 
 .pillars {
   margin-top: 2.8rem;
+}
+
+.experience-stories {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  align-items: start;
+  margin-top: 2.8rem;
+}
+
+.experience-stories > * {
+  min-width: 0;
+}
+
+.experience-stories .pillars {
+  margin-top: 0;
+}
+
+.experience-stories .pillar:last-child {
+  border-bottom: 0;
+}
+
+.pillars-continued {
+  margin-top: 0;
 }
 
 .pillar {
@@ -1504,6 +1526,7 @@ article.card:hover img {
   .meet-story,
   .contact-story,
   .experience-intro,
+  .experience-stories,
   .aside-photo,
   .extras,
   .pillar,
