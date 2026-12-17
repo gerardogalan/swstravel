@@ -1,0 +1,28 @@
+---
+import Portrait from "./Portrait.astro";
+import { portrait } from "../content/site";
+
+interface Props {
+  loading?: "eager" | "lazy";
+  fetchpriority?: "high" | "low" | "auto";
+}
+
+const { loading = "lazy", fetchpriority = "auto" } = Astro.props;
+---
+
+<figure class="portrait-frame">
+  <div class="portrait-stage">
+    <div class="portrait-crop">
+      <Portrait
+        webp={portrait.webp}
+        src={portrait.src}
+        alt={portrait.alt}
+        width={portrait.width}
+        height={portrait.height}
+        loading={loading}
+        fetchpriority={fetchpriority}
+      />
+    </div>
+  </div>
+  <figcaption class="portrait-caption">{portrait.caption}</figcaption>
+</figure>
