@@ -77,9 +77,33 @@ const marks = [...houses, ...houses.map((house) => ({ ...house, clone: true as c
           sizes="(min-width: 900px) 38vw, 100vw"
         />
       </div>
-      <div class="pillars">
+      <div class="experience-stories">
+        <div class="pillars">
+          {
+            experiences.slice(0, 2).map((item) => (
+              <article class="pillar">
+                <span class="pillar-index">{item.number}</span>
+                <div>
+                  <h3>{item.title}</h3>
+                  {item.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+                </div>
+              </article>
+            ))
+          }
+        </div>
+        <Photo
+          class="framed frame-port"
+          webp={photos.dolomites.webp}
+          jpg={photos.dolomites.jpg}
+          alt={photos.dolomites.alt}
+          width={photos.dolomites.width}
+          height={photos.dolomites.height}
+          sizes={photos.dolomites.sizes}
+        />
+      </div>
+      <div class="pillars pillars-continued">
         {
-          experiences.map((item) => (
+          experiences.slice(2).map((item) => (
             <article class="pillar">
               <span class="pillar-index">{item.number}</span>
               <div>
@@ -90,15 +114,6 @@ const marks = [...houses, ...houses.map((house) => ({ ...house, clone: true as c
           ))
         }
       </div>
-      <Photo
-        class="framed frame-land editorial-still"
-        webp={photos.lodge.webp}
-        jpg={photos.lodge.jpg}
-        alt={photos.lodge.alt}
-        width={photos.lodge.width}
-        height={photos.lodge.height}
-        sizes={photos.lodge.sizes}
-      />
     </div>
   </section>
 

@@ -75,8 +75,8 @@ const handle = instagramLabel(site.instagramHandle);
       </label>
       <p class="inquiry-honey" aria-hidden="true">
         <label>
-          Leave this empty
-          <input name="_honey" type="text" tabindex="-1" autocomplete="off" />
+          Leave this unchecked
+          <input name="botcheck" type="checkbox" value="1" tabindex="-1" autocomplete="off" />
         </label>
       </p>
       <button class="btn btn-ink" type="submit">{page.sendLabel}</button>
@@ -106,8 +106,9 @@ const handle = instagramLabel(site.instagramHandle);
 
 <script
   define:vars={{
-    email: site.email,
+    accessKey: site.web3formsAccessKey,
     subject: page.emailSubject,
+    fromName: page.formFromName,
     errorNote: page.errorNote,
   }}
 >
@@ -153,7 +154,7 @@ const handle = instagramLabel(site.instagramHandle);
     }
     const button = form.querySelector('button[type="submit"]');
     const data = new FormData(form);
-    if (String(data.get("_honey") || "").trim()) return;
+    if (data.get("botcheck")) return;
 
     const name = String(data.get("name") || "").trim();
     const from = String(data.get("email") || "").trim();
@@ -170,32 +171,30 @@ const handle = instagramLabel(site.instagramHandle);
 
     let delivered = false;
     try {
-      const response = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(email)}`, {
+      const response = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
           Accept: "application/json",
         },
         body: JSON.stringify({
-          name,
-          email: from,
-          phone,
-          destination,
-          travellers,
-          dates,
-          budget,
-          message,
-          _subject: subject,
-          _replyto: from,
-          _captcha: "false",
-          _honey: "",
+          access_key: accessKey,
+          subject,
+          from_name: fromName,
+          replyto: from,
+          botcheck: false,
+          "Your name": name,
+          "Best email address": from,
+          "Phone number": phone,
+          "Where would you love to go?": destination,
+          "Who's coming along?": travellers,
+          "When are you hoping to travel?": dates,
+          "Approximate total budget": budget,
+          "About the trip": message,
         }),
       });
       const payload = await response.json().catch(() => null);
-      delivered =
-        response.ok &&
-        !!payload &&
-        (payload.success === true || payload.success === "true");
+      delivered = response.ok && !!payload && payload.success === true;
     } catch {
       delivered = false;
     }
